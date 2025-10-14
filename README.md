@@ -46,11 +46,41 @@ By default, ArgoCD service is available internally on ClusterIP, it means it is 
 
 <img width="1080" height="174" alt="image" src="https://github.com/user-attachments/assets/1e096552-c283-49e0-9cd1-6db9ac877fd0" />
 
-Now we are going to change it from ClusterIP to Loadbalancer so that we can access it externally over the internet using the following patch service command:
+3. Now we are going to change it from ClusterIP to Loadbalancer so that we can access it externally over the internet using the following patch service command:
 
 `kubectl patch svc argocd-server -n argocd -p '{"spec": {"type": "LoadBalancer"}}'`
 
 ArgoCD is now running on AWS ELB:
 
 <img width="1468" height="177" alt="image" src="https://github.com/user-attachments/assets/de3a51cb-0182-4170-ba98-a19fb58a4e8e" />
+
+## How to Install ArgoCD CLI?
+
+It is strongly recommended to install the ArgoCD CLI though its optional but DevOps Engineers recommend to have it.
+
+``curl -sSL -o argocd-linux-amd64 https://github.com/argoproj/argo-cd/releases/latest/download/argocd-linux-amd64
+sudo install -m 555 argocd-linux-amd64 /usr/local/bin/argocd
+rm argocd-linux-amd64``
+
+ArgoCD CLI should be installed.
+
+<img width="881" height="158" alt="image" src="https://github.com/user-attachments/assets/2d363c74-4d2b-4712-a6f9-0ffe0853a949" />
+
+## How to access the ArgoCD UI?
+
+We have deployed ArgoCD on our EKS Cluster and its accessible on the AWS loadbalancer. We just need to use the ELB URL to access it in the browser, make sure to have the required ports open in the security group like 8080, 443 etc.
+
+<img width="1776" height="777" alt="image" src="https://github.com/user-attachments/assets/48737ea0-1276-4b37-a60f-adb6147bdd52" />
+
+## How to Set the ArgoCD admin user and password?
+
+We need to run the following command to get the password for our admin user to login to ArgoCD UI.
+
+`kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath="{.data.password}" | base64 -d; echo`
+
+We should get the password in the plain-text and use it to login in ArgoCD.
+
+<img width="1395" height="739" alt="image" src="https://github.com/user-attachments/assets/cbcac56a-aaa3-43aa-a3e2-5a629d9c3ce1" />
+
+
 
