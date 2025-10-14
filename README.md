@@ -58,9 +58,9 @@ ArgoCD is now running on AWS ELB:
 
 It is strongly recommended to install the ArgoCD CLI though its optional but DevOps Engineers recommend to have it.
 
-``curl -sSL -o argocd-linux-amd64 https://github.com/argoproj/argo-cd/releases/latest/download/argocd-linux-amd64
-sudo install -m 555 argocd-linux-amd64 /usr/local/bin/argocd
-rm argocd-linux-amd64``
+`curl -sSL -o argocd-linux-amd64 https://github.com/argoproj/argo-cd/releases/latest/download/argocd-linux-amd64`
+`sudo install -m 555 argocd-linux-amd64 /usr/local/bin/argocd`
+`rm argocd-linux-amd64`
 
 ArgoCD CLI should be installed.
 
