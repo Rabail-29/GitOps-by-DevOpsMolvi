@@ -9,3 +9,5 @@ This file contains helm commands and other info about Helm.
 `helm repo update`
 
 `helm repo list`
+
+`helm install prometheus prometheus-community/kube-prometheus-stack --namespace monitoring`
