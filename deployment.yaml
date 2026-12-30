@@ -26,3 +26,12 @@ spec:
             requests:
               cpu: 250m
               memory: 256Mi
+              volumeMounts:
+  - name: nginx-html
+    mountPath: /usr/share/nginx/html/index.html
+    subPath: index.html
+    readOnly: true
+volumes:
+  - name: nginx-html
+    configMap:
+      name: nginx-html
