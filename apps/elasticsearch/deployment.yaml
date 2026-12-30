@@ -37,10 +37,3 @@ spec:
             limits:
               cpu: "1000m"
               memory: "2Gi"
-          volumeMounts:
-            - name: es-data
-              mountPath: /usr/share/elasticsearch/data
-      volumes:
-        - name: es-data
-          persistentVolumeClaim:
-            claimName: elasticsearch-data
